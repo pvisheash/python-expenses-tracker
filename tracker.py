@@ -1,4 +1,4 @@
-
+import db
 class Expense:
     def __init__(self, date, category, description, amount):
         self.date = date
@@ -13,12 +13,24 @@ class Expense:
             f"Description: {self.description} | "
             f"Amount: ₹{self.amount:.2f}"
         )
+    
+class ExpenseTracker:
 
-expense1 = Expense(
-    "2026-12-13",
-    "Food",
-    "Lunch",
-    150
-)
+    def add_expense(self, date, category, description, amount):
+        return db.add_expense(
+            date, category, description, amount
+        )
 
-print(expense1)
+    def get_all(self):
+        return [
+            Expense(
+                item["date"],
+                item["category"],
+                item["description"],
+                item["amount"]
+            )
+            for item in db.get_all()
+        ]
+
+    def totals_by_category(self, month=None):
+        return db.totals_by_category(month)
